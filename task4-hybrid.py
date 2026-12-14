@@ -12,6 +12,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 #Function to generate RSA public and private keys
 def generate_rsa_keys():
     #Defining file paths to save the RSA keys
+    os.makedirs(os.path.join(BASE, "keys"), exist_ok=True)
     public_keys = os.path.join(BASE, "keys", "public_key_task4.pem")
     private_keys = os.path.join(BASE, "keys", "private_key_task4.pem")
 
@@ -47,8 +48,10 @@ def generate_rsa_keys():
     #Returning the generated RSA keys for later use
     return private_key, public_key
 
-#Function to encrypt a message using a symmetric key and then encrypt the symmetric key with an RSA public key
-def encrypt_message(input_file, public_key):
+#Function to encrypt a message using a symmetric key and then encrypt the symmetric key with an RSA public key.
+#The output file holds everything needed to decrypt it with the private key:
+#   RSA-encrypted AES key (key_size / 8 bytes) + IV (16 bytes) + AES ciphertext
+def encrypt_message(input_file, encrypted_file, public_key):
     # Generate a 32-byte random symmetric key for AES encryption
     symmetric_key = urandom(32)
 
@@ -80,9 +83,9 @@ def encrypt_message(input_file, public_key):
         )
     )
 
-    #Writing the encrypted message to an output file
+    #Writing the encrypted symmetric key, IV and encrypted message to the output file
     with open(encrypted_file, 'wb') as f:
-        f.write(encrypted_message)
+        f.write(encrypted_key + iv + encrypted_message)
 
     #Printing the encrypted message and encrypted symmetric key
     print("Encrypted Message (Base64):", b64encode(encrypted_message).decode())
@@ -91,8 +94,16 @@ def encrypt_message(input_file, public_key):
     #Returning the encrypted message, IV and encrypted symmetric key for decryption
     return encrypted_message, iv, encrypted_key
 
-#Function to decrypt a message using the RSA private key and the symmetric key
-def decrypt_message(encrypted_message, iv, encrypted_key, private_key):
+#Function to decrypt a file written by encrypt_message, using the RSA private key
+def decrypt_file(encrypted_file, decrypted_file, private_key):
+    #Splitting the file into the encrypted symmetric key, the IV and the encrypted message
+    with open(encrypted_file, 'rb') as f:
+        data = f.read()
+    key_length = private_key.key_size // 8
+    encrypted_key = data[:key_length]
+    iv = data[key_length:key_length + 16]
+    encrypted_message = data[key_length + 16:]
+
     # Decrypt the symmetric key using the RSA private key and OAEP padding scheme
     symmetric_key = private_key.decrypt(
         encrypted_key,
@@ -112,9 +123,9 @@ def decrypt_message(encrypted_message, iv, encrypted_key, private_key):
     unpadder = sym_padding.PKCS7(algorithms.AES.block_size).unpadder()
     decrypted_message = unpadder.update(padded_message) + unpadder.finalize()
 
-    #Writing the decrypted message to an output file
-    with open(decrypted_file, 'w') as f:
-        f.write(decrypted_message.decode())
+    #Writing the decrypted message to an output file (as bytes, so line endings are kept exactly)
+    with open(decrypted_file, 'wb') as f:
+        f.write(decrypted_message)
 
     #Printing the decrypted message
     print("Decrypted Message:", decrypted_message.decode())
@@ -122,19 +133,25 @@ def decrypt_message(encrypted_message, iv, encrypted_key, private_key):
     #Returning the decrypted message as a string
     return decrypted_message.decode()
 
-#Defining file paths for input, encrypted, and decrypted files
-input_file = os.path.join(BASE, 'input', 'task1.txt')
-encrypted_file = os.path.join(BASE, 'output', 'encrypted_task4.txt')
-decrypted_file = os.path.join(BASE, 'output', 'decrypted_task4.txt')
+def main():
+    #Defining file paths for input, encrypted, and decrypted files
+    input_file = os.path.join(BASE, 'input', 'task1.txt')
+    encrypted_file = os.path.join(BASE, 'output', 'encrypted_task4.txt')
+    decrypted_file = os.path.join(BASE, 'output', 'decrypted_task4.txt')
+    os.makedirs(os.path.join(BASE, 'output'), exist_ok=True)
 
-#Generating RSA keys
-private_key, public_key = generate_rsa_keys()
+    #Generating RSA keys
+    private_key, public_key = generate_rsa_keys()
 
-#Encrypting the message using the public key
-encrypted_message, iv, encrypted_key = encrypt_message(input_file, public_key)
+    #Encrypting the message using the public key
+    encrypt_message(input_file, encrypted_file, public_key)
 
-#Decrypting the message using the private key
-decrypted_message = decrypt_message(encrypted_message, iv, encrypted_key, private_key)
+    #Decrypting the message using the private key, from the encrypted file alone
+    decrypt_file(encrypted_file, decrypted_file, private_key)
+
+
+if __name__ == "__main__":
+    main()
 
 
 # Royal Melbourne Institution of Technology(2024) Practical code archive: Week 7. Security in Computing and Information Technology, Week 7. Available at: [https://rmit.instructure.com/courses/131922/files/40882733?wrap=1] (Accessed: 12 October 2024)
