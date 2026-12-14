@@ -11,6 +11,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 # Create keys of x-bit size
 # Note the time scaling from 1024 to 2048-bit key is about 3 times longer
 def generate_keys():
+    os.makedirs(os.path.join(BASE, "keys"), exist_ok=True)
     public_keys = os.path.join(BASE, "keys", "public_key_task3.pem")
     private_keys = os.path.join(BASE, "keys", "private_key_task3.pem")
 
@@ -72,8 +73,9 @@ def main():
     file_path = os.path.join(BASE, "input", "task3.txt")
     encrypted_file_path = os.path.join(BASE, "output", "encrypted_task3.txt")
     decrypted_file_path = os.path.join(BASE, "output", "decrypted_task3.txt")
+    os.makedirs(os.path.join(BASE, "output"), exist_ok=True)
 
-    # Generate RSA 1024-bit keys
+    # Generate RSA 2048-bit keys
     private_key, public_key = generate_keys()
 
     # Measure total time from encryption to decryption

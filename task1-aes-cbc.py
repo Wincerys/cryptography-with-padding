@@ -69,16 +69,22 @@ def decrypt_file(input_file_path, output_file_path, password):
     with open(output_file_path, 'wb') as f:
         f.write(plaintext)
 
-# Paths for input and output files
-input_file = os.path.join(BASE, 'input', 'task1.txt')
-encrypted_file = os.path.join(BASE, 'output', 'encrypted_task1.txt')
-decrypted_file = os.path.join(BASE, 'output', 'decrypted_task1.txt')
+def main():
+    # Paths for input and output files
+    input_file = os.path.join(BASE, 'input', 'task1.txt')
+    encrypted_file = os.path.join(BASE, 'output', 'encrypted_task1.txt')
+    decrypted_file = os.path.join(BASE, 'output', 'decrypted_task1.txt')
+    os.makedirs(os.path.join(BASE, 'output'), exist_ok=True)
 
-# Encrypt the task1.txt file
-encrypt_file(input_file, encrypted_file, 'p@33w0rd')
+    # Encrypt the task1.txt file
+    encrypt_file(input_file, encrypted_file, 'p@33w0rd')
 
-# Decrypt the previously encrypted file
-decrypt_file(encrypted_file, decrypted_file, 'p@33w0rd')
+    # Decrypt the previously encrypted file
+    decrypt_file(encrypted_file, decrypted_file, 'p@33w0rd')
+
+
+if __name__ == "__main__":
+    main()
 
 
 # Royal Melbourne Institution of Technology(2024) Lectorial 5. Security in Computing and Information Technology, Week 5. Available at: [https://rmit.instructure.com/courses/131922/files/40600206?wrap=1] (Accessed: 30 September 2024)
