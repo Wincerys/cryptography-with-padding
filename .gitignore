@@ -1,0 +1,17 @@
+# Generated when the scripts run: encrypted/decrypted files and RSA key pairs.
+# keys/ holds unencrypted private keys, so it must never be committed.
+output/
+keys/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
