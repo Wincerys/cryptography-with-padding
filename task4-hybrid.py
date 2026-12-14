@@ -3,6 +3,13 @@ from cryptography.hazmat.primitives.asymmetric import padding as asym_padding
 from cryptography.hazmat.primitives import serialization, hashes, padding as sym_padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.backends import default_backend
+
+#CFB moved to the 'decrepit' module in newer versions of cryptography and is being
+#removed from ciphers.modes; import it from wherever this version provides it.
+try:
+    from cryptography.hazmat.decrepit.ciphers.modes import CFB
+except ImportError:
+    CFB = modes.CFB
 from base64 import b64encode
 from os import urandom
 import os
@@ -63,7 +70,7 @@ def encrypt_message(input_file, encrypted_file, public_key):
     iv = urandom(16)
 
     #Setting up AES encryption using the symmetric key and IV in CFB mode
-    cipher = Cipher(algorithms.AES(symmetric_key), modes.CFB(iv), backend=default_backend())
+    cipher = Cipher(algorithms.AES(symmetric_key), CFB(iv), backend=default_backend())
     encryptor = cipher.encryptor()
 
     #Apply PKCS7 padding to the plaintext message to match the AES block size
@@ -115,7 +122,7 @@ def decrypt_file(encrypted_file, decrypted_file, private_key):
     )
 
     #Setting up AES decryption using the decrypted symmetric key and IV in CFB mode
-    cipher = Cipher(algorithms.AES(symmetric_key), modes.CFB(iv), backend=default_backend())
+    cipher = Cipher(algorithms.AES(symmetric_key), CFB(iv), backend=default_backend())
     decryptor = cipher.decryptor()
 
     #Decrypt the message and remove padding to retrieve the original plaintext
