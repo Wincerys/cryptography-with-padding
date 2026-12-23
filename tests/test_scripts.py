@@ -1,5 +1,5 @@
 """
-Tests for the four assignment scripts.
+Tests for the four scripts.
 
 The scripts have hyphens in their names, so they are loaded by path. Unit
 tests call their functions with files in a temporary folder; end-to-end tests

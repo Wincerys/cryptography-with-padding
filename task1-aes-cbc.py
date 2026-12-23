@@ -87,6 +87,5 @@ if __name__ == "__main__":
     main()
 
 
-# Royal Melbourne Institution of Technology(2024) Lectorial 5. Security in Computing and Information Technology, Week 5. Available at: [https://rmit.instructure.com/courses/131922/files/40600206?wrap=1] (Accessed: 30 September 2024)
-
-# Royal Melbourne Institution of Technology (2024) Lectorial and practical material for Weeks 4 and 5. Security in Computing and Information Technology. Available at: [https://rmit.instructure.com/courses/131922/pages/week-5-learning-and-teaching-material?module_item_id=6598625] [https://rmit.instructure.com/courses/131922/pages/week-4-learning-and-teaching-material?module_item_id=6570423] (Accessed: 30 September 2024).
+# Sources: adapted from university course material (2024): the week 5 lecture, and the
+# lecture and practical material for weeks 4 and 5.

@@ -2,20 +2,7 @@
 
 [![CI](https://github.com/Wincerys/cryptography-with-padding/actions/workflows/ci.yml/badge.svg)](https://github.com/Wincerys/cryptography-with-padding/actions/workflows/ci.yml)
 
-> ⚠️ **ACADEMIC INTEGRITY NOTICE**  
-> This is an **individual university assignment** completed for **RMIT University - COSC2536: Security in Computing and Information Technology**.  
-> **DO NOT COPY OR REUSE THIS CODE FOR ACADEMIC SUBMISSIONS.**  
-> This repository is public for **employment portfolio purposes only**.
-
----
-
-## 🎓 Project Information
-
-**Course:** COSC2536 - Security in Computing and Information Technology  
-**Institution:** RMIT University  
-**Semester:** Semester 2, 2024  
-**Project Type:** Individual Assignment  
-**Grade Received:** Credit (CR)
+> Built as an individual university project and shared as a portfolio piece.
 
 ---
 
@@ -105,4 +92,4 @@ oldest supported library versions, and Python 3.14 with the latest.
 
 ---
 
-*Course material referenced in the code comments is from RMIT University's Security in Computing and Information Technology (2024) lectorials and practical code archives.*
+*Some code is adapted from a university security course's 2024 lecture and practical material; the code comments say where.*

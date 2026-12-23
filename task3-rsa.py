@@ -105,4 +105,4 @@ def main():
 if __name__ == "__main__":
     main()
 
-#  Royal Melbourne Institution of Technology(2024) Practical code archive: Week 6. Security in Computing and Information Technology, Week 6. Available at: [https://rmit.instructure.com/courses/131922/files/40615367?wrap=1] (Accessed: 3 October 2024)
+# Source: adapted from university course practical code, week 6 (2024).
